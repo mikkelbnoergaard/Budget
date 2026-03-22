@@ -60,10 +60,24 @@ fun BudgetApp() {
         }
     ) {
         Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-            Greeting(
-                name = "Android",
-                modifier = Modifier.padding(innerPadding)
-            )
+            when (currentDestination) {
+                AppDestinations.HOME -> {
+                    HomeScreen(
+                        modifier = Modifier.padding(innerPadding)
+                    )
+                }
+                AppDestinations.PROFILE -> {
+                    GreetingScreen(
+                        modifier = Modifier.padding(innerPadding)
+                    )
+                }
+                AppDestinations.FAVORITES -> {
+                    Greeting(
+                        name = "Android",
+                        modifier = Modifier.padding(innerPadding)
+                    )
+                }
+            }
         }
     }
 }
@@ -75,6 +89,22 @@ enum class AppDestinations(
     HOME("Home", Icons.Default.Home),
     FAVORITES("Favorites", Icons.Default.Favorite),
     PROFILE("Profile", Icons.Default.AccountBox),
+}
+
+@Composable
+fun HomeScreen(modifier: Modifier = Modifier) {
+    Text(
+        text = "Welcome to the Home Screen!",
+        modifier = modifier
+    )
+}
+
+@Composable
+fun GreetingScreen(modifier: Modifier = Modifier) {
+    Text(
+        text = "Welcome to the Greeting Screen!",
+        modifier = modifier
+    )
 }
 
 @Composable
